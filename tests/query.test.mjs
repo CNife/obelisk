@@ -768,6 +768,7 @@ test('sessions resolves raw provider native ids to canonical ids', () => {
   const rawKimi = '33333333-3333-4333-8444-555555555553';
   const rawCodex = '44444444-4444-4333-8444-555555555554';
   const rawDeepseek = '55555555-5555-4333-8444-555555555555';
+  const rawDsbot = '55555555-5555-4333-8444-555555555556';
   // Shape-compatible lookup fixtures, not end-to-end provider ingestion fixtures.
   const rawClaude = '8f39c2a1-7b45-4d83-a029-61e47f903bc2';
   const rawCopilot = '6b8a4d92-0f13-4c67-95ea-2d7419b03f86';
@@ -789,6 +790,7 @@ test('sessions resolves raw provider native ids to canonical ids', () => {
   const canonicalKimi = kimiSessionId(rawKimi);
   const canonicalCodex = codexDbId(rawCodex);
   const canonicalDeepseek = canonicalDeepseekTreeSessionId(rawDeepseek, deepseekProjectScope('/Users/me/ds'));
+  const canonicalDsbot = canonicalDeepseekTreeSessionId(rawDsbot, deepseekProjectScope('/Users/me/dsbot'), 'dsbot');
   const canonicalCopilot = copilotSessionId(rawCopilot, '/Users/me/copilot');
   const canonicalZcode = zcodeSessionId('/Users/me/zcode/db/db.sqlite', rawZcode);
   const canonicalHermes = hermesSessionId(rawHermes, 'default', '/Users/me/.hermes/state.db');
@@ -809,6 +811,7 @@ test('sessions resolves raw provider native ids to canonical ids', () => {
   insertSession.run(canonicalKimi, 'Kimi session', '-Users-me-kimi', '/Users/me/kimi', '2026-09-18T07:00:00Z', '2026-09-18T08:00:00Z', null, 4, 'kimi');
   insertSession.run(canonicalCodex, 'Codex session', '-Users-me-codex', '/Users/me/codex', '2026-09-18T06:00:00Z', '2026-09-18T07:00:00Z', null, 5, 'codex');
   insertSession.run(canonicalDeepseek, 'Deepseek session', '-Users-me-ds', '/Users/me/ds', '2026-09-18T05:00:00Z', '2026-09-18T06:00:00Z', null, 6, 'deepseek');
+  insertSession.run(canonicalDsbot, 'DS Bot session', '-Users-me-dsbot', '/Users/me/dsbot', '2026-09-18T04:30:00Z', '2026-09-18T05:30:00Z', null, 2, 'dsbot');
   insertSession.run(rawClaude, 'Claude session', '-Users-me-claude', '/Users/me/claude', '2026-09-18T04:00:00Z', '2026-09-18T05:00:00Z', null, 1, 'claude');
   insertSession.run(canonicalCopilot, 'Copilot session', '-Users-me-copilot', '/Users/me/copilot', '2026-09-18T03:00:00Z', '2026-09-18T04:00:00Z', null, 1, 'copilot');
   insertSession.run(canonicalZcode, 'Zcode session', '-Users-me-zcode', '/Users/me/zcode', '2026-09-18T02:00:00Z', '2026-09-18T03:00:00Z', null, 1, 'zcode');
@@ -839,6 +842,7 @@ test('sessions resolves raw provider native ids to canonical ids', () => {
     'codexhost-antigravity': [rawAntigravity, [canonicalAntigravityB, canonicalAntigravityA]],
     copilot: [rawCopilot, [canonicalCopilot]],
     deepseek: [rawDeepseek, [canonicalDeepseek]],
+    dsbot: [rawDsbot, [canonicalDsbot]],
     devin: [rawDevin, [canonicalDevin]],
     hermes: [rawHermes, [canonicalHermes]],
     kimi: [rawKimi, [canonicalKimi]],
@@ -916,6 +920,7 @@ test('every provider embeds the native session id verbatim in its canonical id',
     omp: piFamilySessionId(piHeader, 'omp'),
     opencode: opencodeSessionId(native, '/Users/me/obelisk/db.sqlite'),
     deepseek: canonicalDeepseekTreeSessionId(native, deepseekProjectScope('/Users/me/obelisk')),
+    dsbot: canonicalDeepseekTreeSessionId(native, deepseekProjectScope('/Users/me/obelisk'), 'dsbot'),
     copilot: copilotSessionId(native, '/Users/me/obelisk'),
     devin: devinSessionId('/Users/me/.local/share/devin/cli/sessions.db', native),
     zcode: zcodeSessionId('/Users/me/obelisk/db/db.sqlite', native),

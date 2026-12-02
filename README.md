@@ -220,6 +220,7 @@ non-Claude IDs are provider-prefixed so they cannot collide.
 | Codex | `~/.codex/sessions`, `~/.codex/archived_sessions` |
 | GitHub Copilot | VS Code `User` data roots (Chronicle store + workspace transcripts) |
 | DeepSeek Harness | `~/.dsh/sessions` (or `$DSH_HOME/sessions`) |
+| DS Bot | `~/.ds-bot/sessions` |
 | Devin | `~/.local/share/devin/cli/sessions.db` (or `$XDG_DATA_HOME/devin/cli`; `%APPDATA%\devin\cli` on Windows), shared by Devin CLI and Desktop |
 | Hermes Agent | `~/.hermes/state.db` (or `$HERMES_HOME/state.db`) |
 | Kiro | `~/.kiro/sessions` and the platform `kiro-cli/data.sqlite3` store |
@@ -268,6 +269,9 @@ retain cached history if a root is removed from the list; a full rebuild
 (`obelisk --build` or **Rebuild index** in **Settings**) publishes only the
 currently configured set. Existing Settings actions preserve the configured
 array rather than replacing it with a single folder.
+
+`providerRoots.dsbot` overrides the DS Bot root (`~/.ds-bot/sessions`);
+`providerRoots.deepseek` keeps overriding only the native DeepSeek Harness root.
 
 Adapter internals (identity hashing, supersession replay, per-provider root
 discovery) are documented in

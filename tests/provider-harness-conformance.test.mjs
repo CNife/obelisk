@@ -20,6 +20,7 @@ const CHECKED_IN = {
   'codexhost-antigravity': 'codexhost-antigravity-provider.test.mjs',
   copilot: 'copilot-provider.test.mjs',
   deepseek: 'deepseek-tree.test.mjs',
+  dsbot: 'dsbot-provider.test.mjs',
   devin: 'app-devin-index.test.mjs',
   hermes: 'hermes-provider.test.mjs',
   kimi: 'kimi-parse.test.mjs',

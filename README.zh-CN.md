@@ -197,6 +197,7 @@ provider 前缀，不会撞。
 | Codex | `~/.codex/sessions`、`~/.codex/archived_sessions` |
 | GitHub Copilot | VS Code `User` 数据目录（Chronicle 存储 + workspace transcripts） |
 | DeepSeek Harness | `~/.dsh/sessions`（或 `$DSH_HOME/sessions`） |
+| DS Bot | `~/.ds-bot/sessions` |
 | Devin | `~/.local/share/devin/cli/sessions.db`（或 `$XDG_DATA_HOME/devin/cli`；Windows 为 `%APPDATA%\devin\cli`），Devin CLI 与 Desktop 共用 |
 | Hermes Agent | `~/.hermes/state.db`（或 `$HERMES_HOME/state.db`） |
 | Kiro | `~/.kiro/sessions` 和平台 `kiro-cli/data.sqlite3` 数据库 |

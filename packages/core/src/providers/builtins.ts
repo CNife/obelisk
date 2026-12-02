@@ -9,6 +9,7 @@ import { createCodexProvider } from './codex.ts';
 import { createCodexHostAntigravityProvider } from './codexhost-antigravity.ts';
 import { createCopilotProvider, type CopilotChronicleOpener } from './copilot.ts';
 import { createDeepseekProvider } from './deepseek.ts';
+import { createDsBotProvider } from './dsbot.ts';
 import { createDevinProvider, type DevinDatabaseOpener } from './devin.ts';
 import { createHermesProvider, type HermesStoreOpener } from './hermes.ts';
 import { createKimiProvider } from './kimi.ts';
@@ -72,6 +73,7 @@ export function createBuiltinProviderRegistry(
     createCodexHostAntigravityProvider({ rootDir: roots['codexhost-antigravity'] }),
     createCopilotProvider({ rootDir: roots['copilot'], userDataRoots: copilotUserDataRoots, openChronicle: openCopilotChronicle }),
     createDeepseekProvider({ rootDir: roots['deepseek'] }),
+    createDsBotProvider({ rootDir: roots['dsbot'] }),
     createDevinProvider({ rootDir: roots['devin'], homeDir, openDatabase: openDevinDatabase }),
     createHermesProvider({ rootDir: roots['hermes'], openStore: openHermesStore }),
     createKimiProvider({ rootDir: roots['kimi'] }),
